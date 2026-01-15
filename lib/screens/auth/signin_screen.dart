@@ -1,4 +1,5 @@
 import 'package:awesome_snackbar_content/awesome_snackbar_content.dart';
+import 'package:ecommerce_app/screens/shop_screen.dart';
 import 'package:flutter/material.dart';
 
 class SigninScreen extends StatefulWidget {
@@ -15,28 +16,24 @@ class _SigninScreenState extends State<SigninScreen> {
   String password = '12345';
 
   void login() {
-    if (_usernameController.text == username &&
-        _passwordController.text == password) {
-      // Successful login logic here
-      return;
-    }
-    const snackBar = SnackBar(
-      /// need to set following properties for best effect of awesome_snackbar_content
-      elevation: 0,
-      behavior: SnackBarBehavior.floating,
-      backgroundColor: Colors.transparent,
-      content: AwesomeSnackbarContent(
-        title: 'On Snap!',
-        message: 'Incorrect username or password. Please try again.',
+    Navigator.push(context, MaterialPageRoute(builder: (_) => ShopScreen()));
+    // const snackBar = SnackBar(
+    //   /// need to set following properties for best effect of awesome_snackbar_content
+    //   elevation: 0,
+    //   behavior: SnackBarBehavior.floating,
+    //   backgroundColor: Colors.transparent,
+    //   content: AwesomeSnackbarContent(
+    //     title: 'On Snap!',
+    //     message: 'Incorrect username or password. Please try again.',
 
-        /// change contentType to ContentType.success, ContentType.warning or ContentType.help for variants
-        contentType: ContentType.failure,
-      ),
-    );
+    //     /// change contentType to ContentType.success, ContentType.warning or ContentType.help for variants
+    //     contentType: ContentType.failure,
+    //   ),
+    // );
 
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(snackBar);
+    // ScaffoldMessenger.of(context)
+    //   ..hideCurrentSnackBar()
+    //   ..showSnackBar(snackBar);
   }
 
   @override
@@ -48,7 +45,11 @@ class _SigninScreenState extends State<SigninScreen> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             //logo
-            const Icon(Icons.shopping_cart, size: 100, color: Colors.blueGrey),
+            const Icon(
+              Icons.shopping_cart,
+              size: 100,
+              color: Color.fromARGB(255, 8, 8, 8),
+            ),
 
             //welcome message
             const Text(
@@ -70,6 +71,7 @@ class _SigninScreenState extends State<SigninScreen> {
             //password textfield
             const SizedBox(height: 10),
             const TextField(
+              obscureText: true,
               decoration: InputDecoration(
                 labelText: 'Password',
                 enabledBorder: OutlineInputBorder(
@@ -84,8 +86,15 @@ class _SigninScreenState extends State<SigninScreen> {
               child: SizedBox(
                 width: double.infinity,
                 child: ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: const Color.fromARGB(255, 59, 58, 58),
+                    padding: const EdgeInsets.symmetric(vertical: 15),
+                  ),
                   onPressed: login,
-                  child: const Text('Sign In'),
+                  child: const Text(
+                    'Sign In',
+                    style: TextStyle(color: Colors.white),
+                  ),
                 ),
               ),
             ),
